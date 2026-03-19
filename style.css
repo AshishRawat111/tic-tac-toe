@@ -1,0 +1,160 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Body Styling */
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+/* Main Container */
+main {
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+}
+
+/* Title */
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Game Container */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Grid */
+.game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 300px;
+  height: 300px;
+}
+
+/* Boxes */
+.box {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.box:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Click Animation */
+.box:active {
+  transform: scale(0.9);
+}
+
+/* Buttons */
+#reset-btn,
+#new-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff4b5c;
+  color: white;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#reset-btn:hover,
+#new-btn:hover {
+  background: #ff2e44;
+  transform: scale(1.1);
+}
+
+/* Message Container */
+.msg-container {
+  position: fixed;   /* IMPORTANT: absolute ki jagah fixed */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  background: rgba(0, 0, 0, 0.85); /* dark overlay */
+  backdrop-filter: blur(8px);
+
+  z-index: 9999; /* sabse upar lane ke liye */
+  animation: fadeIn 0.5s ease-in-out;
+}
+/* Hide Class */
+.hide {
+  display: none;
+}
+
+/* Winner Text */
+#msg {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  animation: pop 0.5s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+  .game {
+    width: 90vw;
+    height: 90vw;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  #msg {
+    font-size: 1.5rem;
+  }
+}
